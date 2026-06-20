@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <title>Calcul de l'IMC</title>
+    </head>
+
+    <body>
+        <p>Veuillez saisir la masse (en kg) et la taille (en m) de l'individu.</p>
+        <p>Masse : <input type="number" id="inputMasse" value=98></p>
+        <p>Taille : <input type="number" id="inputTaille" value=1.70></p>
+        <button onclick="caculDeLimc()">Entrer</button>
+        <p id="resultats"></p>
+        <p id="interpretation"></p>
+    </body>
+
+    <script>
+        function caculDeLimc () {
+            let masse=inputMasse.value;
+            let taille=inputTaille.value;
+            let imc=Math.round(masse/(taille*taille));
+            resultats.innerHTML = "L'IMC calculer est égal à"+imc+"kg/m²";
+            if (imc>30) {
+                interpretation.innerHTML="D'après l'OMS l'individu soufre d'obésité.";
+             } else if (imc>25) {
+                interpretation.innerHTML="D'après l'OMS l'individu soufre de surpoids.";
+             } else {
+                   interpretation.innerHTML="";  
+             }
+        }
+    </script>
+</html>
